@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPI QR Code &amp; Payment Link Generator — Free, No Sign-up</title>
+  <meta name="description" content="Generate a UPI QR code and upi:// payment link for your shop, school fees or invoices. Free, runs entirely in your browser — no sign-up, no tracking, your UPI ID never leaves your device.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand">Noor Infotech <span>open source</span></p>
+      <h1>UPI QR Code &amp; Payment Link Generator</h1>
+      <p class="lede">
+        Make a printable UPI QR code and a tappable <code>upi://</code> payment
+        link for your counter, school fees, or invoices — in seconds.
+      </p>
+      <p class="privacy-note">
+        <strong>100% client-side.</strong> Everything runs in your browser.
+        No tracking, no analytics, no external calls — your UPI ID and amounts
+        are never sent anywhere.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Your payment details</h2>
+      <form id="upi-form" novalidate>
+        <div class="field">
+          <label for="vpa">UPI ID (VPA) <span aria-hidden="true">*</span></label>
+          <input id="vpa" name="vpa" type="text" inputmode="email" autocomplete="off"
+                 autocapitalize="none" spellcheck="false" required
+                 placeholder="example.school@okhdfcbank"
+                 aria-describedby="vpa-hint vpa-error">
+          <p class="hint" id="vpa-hint">The UPI ID money should go to. Double-check every character.</p>
+          <p class="error" id="vpa-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="name">Payee name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="organization" required
+                 maxlength="120" placeholder="Example Public School"
+                 aria-describedby="name-hint name-error">
+          <p class="hint" id="name-hint">Shown to the payer in their UPI app before they pay.</p>
+          <p class="error" id="name-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="amount">Amount in ₹ <span class="optional">(optional)</span></label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="12500.00" aria-describedby="amount-hint amount-error">
+          <p class="hint" id="amount-hint">
+            Leave blank for an open-amount QR where the payer types the amount.
+            At most two decimal places.
+          </p>
+          <p class="error" id="amount-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="note">Note <span class="optional">(optional, max 80 characters)</span></label>
+          <input id="note" name="note" type="text" autocomplete="off"
+                 placeholder="Term 2 fees - Class 8"
+                 aria-describedby="note-error">
+          <p class="error" id="note-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="reference">Transaction reference <span class="optional">(optional, max 35 characters)</span></label>
+          <input id="reference" name="reference" type="text" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false"
+                 placeholder="ADM2027-1042"
+                 aria-describedby="reference-hint reference-error">
+          <p class="hint" id="reference-hint">
+            Your invoice or admission number — use a unique one per payment so
+            you can reconcile it against your bank statement.
+          </p>
+          <p class="error" id="reference-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <div class="disclaimer" role="note">
+        <strong>Please read:</strong> this tool only generates a QR code and a
+        payment link. It is <strong>not a payment gateway</strong> and gives
+        <strong>no payment confirmation</strong> — it cannot tell you whether
+        anyone paid. Always verify the UPI ID is yours and correct before
+        sharing, and confirm payments in your bank/UPI app. Not affiliated
+        with NPCI, any bank, or any UPI app.
+      </div>
+    </section>
+
+    <section class="card result" aria-labelledby="result-heading">
+      <h2 id="result-heading">Your QR code</h2>
+
+      <div id="poster" class="poster">
+        <p class="poster-kicker">Scan to pay via UPI</p>
+        <canvas id="qr-canvas" width="320" height="320" role="img"
+                aria-label="UPI payment QR code. Fill in your UPI ID and payee name to generate it."></canvas>
+        <p class="poster-name" id="poster-name">Your payee name</p>
+        <p class="poster-amount" id="poster-amount" hidden></p>
+        <p class="poster-vpa" id="poster-vpa">yourname@okbank</p>
+        <p class="poster-note" id="poster-note" hidden></p>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">
+        Enter your UPI ID and payee name — the QR updates as you type.
+      </p>
+
+      <div class="field">
+        <label for="payload">Payment link (upi://)</label>
+        <textarea id="payload" rows="3" readonly
+                  aria-describedby="payload-hint"></textarea>
+        <p class="hint" id="payload-hint">
+          Tappable on phones with a UPI app installed. Some apps (including
+          WhatsApp) may not make <code>upi://</code> links clickable — that is
+          why the WhatsApp share below also spells out the details as text.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="download" class="btn btn-primary" disabled>Download PNG</button>
+        <button type="button" id="copy" class="btn" disabled>Copy payment link</button>
+        <a id="whatsapp" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Share on WhatsApp</a>
+        <button type="button" id="print" class="btn" disabled>Print counter poster</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Free &amp; open source (MIT) by
+        <a href="https://noorinfotech.co.in">Noor Infotech &amp; Software Solutions</a>,
+        Malegaon — building school ERP and custom software since 2010.
+        Building this into your own PHP app? See
+        <a href="https://github.com/noor-infotech/php-upi-payload">php-upi-payload</a>,
+        the server-side library with the same validation rules.
+      </p>
+      <p class="fineprint">
+        QR rendering by
+        <a href="https://github.com/kazuhikoarase/qrcode-generator">kazuhikoarase/qrcode-generator</a>
+        (MIT), vendored locally — this page makes no external requests.
+        “UPI” is used descriptively for the public payload format.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/qrcode-generator.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
