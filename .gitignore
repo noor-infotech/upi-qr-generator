@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+examples/php/vendor/
+examples/php/composer.lock
+examples/php/fee-qr.png
+*.log
