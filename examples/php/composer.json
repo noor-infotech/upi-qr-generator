@@ -1,0 +1,1 @@
+{"description":"Example: generate a UPI payload + QR PNG server-side with noor-infotech/php-upi-payload.","license":"MIT","name":"noor-infotech/upi-qr-generator-example","require":{"endroid/qr-code":"^5.0 || ^6.0","noor-infotech/php-upi-payload":"^0.1","php":"^8.2"},"type":"project"}
